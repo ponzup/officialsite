@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Contact | PonzuP Official Website</title>
+<link rel="icon" href="media/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="media/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<!-- 共通ロード画面: 派生ページはすべて、この2行を <head> に入れる -->
+<script src="common.js"></script>
+<script>PageLoader.start({assets:["media/title/contact.png","media/contact/envelope.png","media/contact/pen.png"]});</script>
+<style>
+/* Contact 固有: 便箋のような紙にフォーム。紙の左右の余白に封筒とペンを置く */
+.page-title{margin-bottom:clamp(20px,4vw,48px)}
+.contact{position:relative;width:min(1200px,96vw);margin:0 auto}
+.contact .sheet{width:min(720px,100%);margin:0 auto 12vh;min-height:0;padding:clamp(24px,5.5vw,64px)}
+
+.lead{margin:0 0 2.2em;font-size:15px;line-height:2.1;letter-spacing:.06em}
+
+/* 余白の飾り(背景透過PNG)。余白が足りない幅では自動的に幅0になって消える */
+.deco{
+  position:absolute;height:auto;pointer-events:none;opacity:0;
+  width:clamp(0px,calc((100% - 720px) / 2 - 16px),240px);
+  filter:drop-shadow(-4px 5px 5px rgba(0,0,0,.4));
+}
+body.ready .deco{opacity:1;animation:rise .7s cubic-bezier(.2,.9,.3,1.1) .25s backwards}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+.deco.envelope{left:0;top:6%;transform:rotate(-8deg)}
+.deco.pen{right:0;bottom:calc(12vh + 40px);transform:rotate(12deg)}
+
+/* フォーム */
+.field{margin:0 0 1.8em}
+.field label{display:block;margin:0 0 .3em;font-size:13px;letter-spacing:.2em;opacity:.8}
+.field label small{font-size:11px;letter-spacing:.1em;margin-left:.6em;opacity:.7}
+.field input,.field textarea{
+  display:block;width:100%;margin:0;padding:.4em .3em;border:0;border-bottom:1px solid rgba(58,46,36,.5);border-radius:0;
+  background:transparent;color:var(--ink-d);font:inherit;font-size:16px;letter-spacing:.05em;
+  transition:border-color .2s,box-shadow .2s;
+}
+.field textarea{
+  min-height:11em;padding:0 .3em;resize:vertical;border-bottom:0;
+  line-height:2em;
+  background:repeating-linear-gradient(transparent 0 calc(2em - 1px),rgba(58,46,36,.3) calc(2em - 1px) 2em);
+  background-attachment:local;
+}
+.field input:focus-visible{outline:none;border-bottom-color:#8c6a52;box-shadow:0 1px 0 #8c6a52}
+.field textarea:focus-visible{outline:2px solid #8c6a52;outline-offset:4px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}   /* スパム対策の罠欄(人には見えない) */
+
+.actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:2.4em}
+.status{margin:0;font-size:13px;line-height:1.7;letter-spacing:.05em;min-height:1.7em}
+.status.err{color:#9a2f1f}
+.status a{color:inherit;text-underline-offset:.3em}
+.send{
+  flex:none;padding:.75em 2.6em .75em 2.9em;border:0;border-radius:3em;cursor:pointer;
+  background:var(--ink-d);color:var(--paper);font:inherit;font-size:15px;font-weight:500;letter-spacing:.3em;
+  box-shadow:0 2px 4px rgba(0,0,0,.3);transition:background .2s,transform .2s;
+}
+.send:hover:not(:disabled){background:#8c6a52;transform:translateY(-2px)}
+.send:disabled{opacity:.55;cursor:default}
+.send:focus-visible{outline:3px solid #8c6a52;outline-offset:3px}
+
+.thanks{text-align:center;padding:clamp(20px,6vw,56px) 0}
+.thanks p{margin:0 0 1.2em}
+.thanks .big{font-weight:500;font-size:clamp(18px,3vw,24px);letter-spacing:.2em}
+.thanks button{padding:.5em 1.8em;border:1px solid var(--ink-d);border-radius:3em;background:none;color:inherit;font:inherit;font-size:13px;letter-spacing:.2em;cursor:pointer}
+.thanks button:hover{background:var(--ink-d);color:var(--paper)}
+.thanks button:focus-visible{outline:2px solid #8c6a52;outline-offset:3px}
+@media (max-width:520px){.actions{flex-direction:column-reverse;align-items:stretch}.send{width:100%}.status{text-align:center}}
+</style>
+</head>
+<body>
+<header class="pg-head"><a class="back" href="index.html">← トップへ戻る</a></header>
+
+<h1 class="page-title"><img src="media/title/contact.png" alt="Contact"></h1>
+
+<div class="contact">
+  <img class="deco envelope" src="media/contact/envelope.png" alt="">
+  <img class="deco pen" src="media/contact/pen.png" alt="">
+
+  <main class="sheet">
+    <p class="lead">映像制作や楽曲のご依頼、その他のお問い合わせは、こちらのフォームからお送りください。内容を確認のうえ、折り返しご連絡いたします。お返事までお時間をいただく場合があります。</p>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="f-name">お名前</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
+      </div>
+      <div class="field">
+        <label for="f-email">メールアドレス</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200">
+      </div>
+      <div class="field">
+        <label for="f-subject">件名</label>
+        <input id="f-subject" name="subject" type="text" required maxlength="150">
+      </div>
+      <div class="field">
+        <label for="f-message">内容</label>
+        <textarea id="f-message" name="message" required maxlength="5000" rows="8"></textarea>
+      </div>
+      <div class="hp" aria-hidden="true"><label>空欄のままにしてください<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="actions">
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <button type="submit" class="send" id="send">送る</button>
+      </div>
+    </form>
+  </main>
+</div>
+
+<script>
+/* ===== 送信先の設定 =====
+   ENDPOINT : フォーム受信サービス(Formspree など)のURL。ここに設定すると、サービス側で登録した
+              メールアドレスへ届く。サイトのHTMLに自分のメールアドレスが載らないので、迷惑メール対策にもなる。
+                例) "https://formspree.io/f/xxxxxxxx"
+   MAIL_TO  : ENDPOINT が空のときの代替。送信ボタンでメールアプリが開き、このアドレス宛の下書きになる(自動送信ではない)。 */
+const ENDPOINT = "";
+const MAIL_TO  = "ponzup.music@gmail.com";
+
+const form = document.getElementById('form'), status = document.getElementById('status'), send = document.getElementById('send');
+const sheet = document.querySelector('.sheet');
+const say = (t, err) => { status.textContent = t; status.classList.toggle('err', !!err); };
+
+function thanks(viaMail){
+  const box = document.createElement('div'); box.className = 'thanks'; box.setAttribute('tabindex', '-1');
+  const a = document.createElement('p'); a.className = 'big'; a.textContent = viaMail ? 'メールの下書きを開きました' : '送信しました';
+  const b = document.createElement('p');
+  b.textContent = viaMail ? 'メールアプリで内容を確認して、送信してください。' : 'お問い合わせありがとうございます。内容を確認のうえ、ご連絡いたします。';
+  const again = document.createElement('button'); again.type = 'button'; again.textContent = 'もう一度書く';
+  again.addEventListener('click', () => { box.remove(); form.hidden = false; form.reset(); say(''); form.querySelector('input').focus(); });
+  box.append(a, b, again);
+  form.hidden = true; sheet.append(box); box.focus();
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  say('');
+  if (!form.checkValidity()){
+    const bad = form.querySelector(':invalid');
+    say(bad.type === 'email' && bad.value ? 'メールアドレスの形式を確認してください。' : '未入力の項目があります。', true);
+    bad.focus(); return;
+  }
+  const d = Object.fromEntries(new FormData(form));
+  if (d._gotcha) return;                                   // ボットは黙って無視
+
+  if (!ENDPOINT){                                          // 代替: メールアプリを開く
+    const body = `お名前: ${d.name}\nメール: ${d.email}\n\n${d.message}`;
+    location.href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(body)}`;
+    thanks(true); return;
+  }
+
+  send.disabled = true; send.textContent = '送信中…';
+  try{
+    const r = await fetch(ENDPOINT, {
+      method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({name:d.name, email:d.email, _replyto:d.email, subject:d.subject, message:d.message})
+    });
+    if (!r.ok) throw new Error(r.status);
+    thanks(false);
+  }catch(err){
+    say('送信できませんでした。時間をおいて、もう一度お試しください。', true);
+  }finally{
+    send.disabled = false; send.textContent = '送る';
+  }
+});
+</script>
+</body>
+</html>
