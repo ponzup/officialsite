@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>About | PonzuP Official Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<!-- 共通ロード画面: 派生ページはすべて、この2行を <head> に入れる。assets にはこのページで使う画像を列挙(進捗バーに反映される) -->
+<script src="common.js"></script>
+<script>PageLoader.start({assets:["media/title/about.png","media/about/profile.jpg"]});</script>
+<style>
+/* About 固有: 紙の中身は中央揃え。プロフィール画像の真下に、ふりがな付きの名前を縦に並べ、その下に文章 */
+.sheet{text-align:center}
+.profile{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vw,20px);margin:0 0 clamp(28px,5vw,56px)}
+.profile .photo{width:clamp(72px,12vw,128px);aspect-ratio:1/1;background:linear-gradient(135deg,#8c6a52,#cfae86);border-radius:50%;overflow:hidden}
+.profile .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.profile .name{margin:0;font-weight:500;font-size:clamp(20px,3.2vw,34px);letter-spacing:.2em;padding-left:.2em} /* padding-left は letter-spacing の右端の余白を打ち消して中央に揃える */
+.profile .name ruby{ruby-align:center}
+.profile .name rt{font-size:.4em;font-weight:400;letter-spacing:.15em;position:relative;top:.4em} /* top でふりがなを名前に近づける */
+.bio{max-width:34em;margin:0 auto}
+</style>
+</head>
+<body>
+<header class="pg-head"><a class="back" href="index.html">← トップへ戻る</a></header>
+
+<!-- ページ上部: 「About」の文字を描いた背景透過画像(乗算) -->
+<h1 class="page-title"><img src="media/title/about.png" alt="About"></h1>
+
+<main class="sheet">
+  <div class="profile">
+    <div class="photo"><img src="media/about/profile.jpg" alt=""></div>
+    <p class="name"><ruby>PonzuP<rt>ぽんずぴー</rt></ruby></p>
+  </div>
+  <div class="bio">
+    <p>日本のボカロP。読み方は「ぽんずぴー」</p>
+    <p>2021年からYouTubeで活動を始めた。</p>
+    <p>「ぽんずらぼ」という名前で映像制作も行なっている</p>
+  </div>
+</main>
+</body>
+</html>
